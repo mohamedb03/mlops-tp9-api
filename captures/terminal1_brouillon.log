@@ -1,0 +1,310 @@
+INFO:     Started server process [57839]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54917 - "GET /docs HTTP/1.1" 200 OK
+2026-11-30 16:07:54,616 INFO cle=admin donnees={'montant': 'abc', 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54920 - "POST /v1/predict HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+  File "/Users/macbookair/Documents/mlops-workspace/tp9-api/api/brouillon.py", line 22, in predict
+    p = float(modele.predict_proba(X)[0, 1])
+              ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/ensemble/_forest.py", line 945, in predict_proba
+    X = self._validate_X_predict(X)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/ensemble/_forest.py", line 615, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/utils/validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/utils/validation.py", line 1038, in check_array
+    array = _asarray_with_order(array, order=order, dtype=dtype, xp=xp)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/utils/_array_api.py", line 983, in _asarray_with_order
+    array = numpy.asarray(array, order=order, dtype=dtype)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/pandas/core/generic.py", line 1985, in __array__
+    arr = np.asarray(values, dtype=dtype)
+ValueError: could not convert string to float: 'abc'
+2026-11-30 16:08:07,333 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,448 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,477 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,511 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,540 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,571 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,608 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,639 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,671 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,706 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,753 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,784 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,815 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,847 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,879 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,925 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,956 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:07,990 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,022 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,051 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,094 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,122 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,141 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,173 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,207 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,236 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,274 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,307 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,354 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,402 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,437 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,471 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,504 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,537 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,568 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,601 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,629 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,660 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,687 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,713 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,742 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,769 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,787 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,815 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,843 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,862 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,892 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,919 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,938 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:08,973 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,003 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,032 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,052 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,079 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,111 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,128 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,156 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,189 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,206 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,223 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,240 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,273 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,291 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,319 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,349 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,368 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,394 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,421 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,447 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,464 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,492 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,549 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,609 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,649 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,698 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,742 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,772 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,802 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,852 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,885 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,916 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,947 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:09,986 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,017 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,045 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,072 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,100 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,127 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,145 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,172 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,198 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,233 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,268 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,308 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,333 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,360 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,378 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,405 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,436 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-11-30 16:08:10,465 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:54927 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [57839]

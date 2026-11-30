@@ -1,0 +1,27 @@
+$ docker history --no-trunc fraude-api:mauvais | grep API_KEY
+<missing>                                                                 13 seconds ago   ENV API_KEY=k3y-ex3mple-2026                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          0B        buildkit.dockerfile.v0
+$ docker run --rm fraude-api:mauvais printenv API_KEY
+k3y-ex3mple-2026
+$ docker history --no-trunc fraude-api:securisee | grep API_KEY
+$ docker run --rm fraude-api:securisee printenv API_KEY
+(code retour 1)
+
+===== ETAPE 15 =====
+4a25a7f3a8b57b096965303ff7e9678f279a37c1fbd584fe40f6028c6adf7e83
+c65b9a5ce19406ff649bcf1adf2b2c3bee7c3f84d0d94293485836ed4824b2e7
+200 OK
+{"fraude":true,"probabilite":0.7685,"version_modele":"1.0.0","id_requete":"4c8e62b3"}
+$ docker exec mauvais whoami
+root
+$ docker exec mauvais touch models/modele_pirate.pkl
+$ docker exec mauvais ls -l models
+total 23088
+-rw-r--r-- 1 root root 23642073 Nov 30 15:49 model.pkl
+-rw-r--r-- 1 root root        0 Nov 30 16:18 modele_pirate.pkl
+$ docker exec securisee whoami
+app
+$ docker exec securisee touch models/modele_pirate.pkl
+touch: cannot touch 'models/modele_pirate.pkl': Permission denied
+$ docker exec securisee ls -l models
+total 23088
+-rw-r--r-- 1 root root 23642073 Nov 30 15:49 model.pkl

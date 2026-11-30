@@ -1,0 +1,9 @@
+Brouillon :
+100 requetes en 3.2 s
+  HTTP 200 : 100
+Version securisee :
+100 requetes en 2.0 s
+  HTTP 200 : 58
+  HTTP 429 : 42
+429 Too Many Requests
+{"detail":"trop de requetes, reessayez dans une minute"}

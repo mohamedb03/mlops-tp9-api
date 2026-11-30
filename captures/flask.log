@@ -1,0 +1,39 @@
+ * Serving Flask app 'flask_app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [30/Nov/2026 15:49:56] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:49:56] "POST /predict HTTP/1.1" 200 -
+[2026-11-30 15:49:56,446] ERROR in app: Exception on /predict [POST]
+Traceback (most recent call last):
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/macbookair/Documents/mlops-workspace/tp9-api/flask_app.py", line 18, in predict
+    p = float(modele.predict_proba(X)[0, 1])
+              ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/ensemble/_forest.py", line 945, in predict_proba
+    X = self._validate_X_predict(X)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/ensemble/_forest.py", line 615, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/utils/validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/utils/validation.py", line 1038, in check_array
+    array = _asarray_with_order(array, order=order, dtype=dtype, xp=xp)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/sklearn/utils/_array_api.py", line 983, in _asarray_with_order
+    array = numpy.asarray(array, order=order, dtype=dtype)
+  File "/Users/macbookair/Documents/mlops-workspace/.venv/lib/python3.13/site-packages/pandas/core/generic.py", line 1985, in __array__
+    arr = np.asarray(values, dtype=dtype)
+ValueError: could not convert string to float: 'abc'
+127.0.0.1 - - [30/Nov/2026 15:49:56] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -

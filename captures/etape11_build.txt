@@ -1,0 +1,24 @@
+api/brouillon.py:13:CLE_API = "admin"                           # FAILLES 2 et 3 : cle faible, ecrite dans le code
+api/main_securisee.py:15:CLE_API = os.environ["API_KEY"]                       # secret lu dans l'environnement
+
+
+#10 [6/6] COPY models/ ./models/
+#10 DONE 0.2s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 2.1s done
+#11 writing image sha256:9132d4f4dd9df32ddd977ccc67ae8ebb79d683d9c058831f63699c060b2e38ec done
+#11 naming to docker.io/library/fraude-api:mauvais done
+#11 DONE 2.1s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "API_KEY") (line 8)
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qyvsvejzsxdg4i2b2sjf867pn
+#12 exporting layers done
+#12 writing image sha256:ae32ad87f4aa2ec1004e3665d11d9b483fb9a7d8ed56cc4679f0a2dd71c2c472 done
+#12 naming to docker.io/library/fraude-api:securisee done
+#12 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/m0sokf3z8x6a9u932ee7su683

@@ -1,0 +1,8 @@
+Etape 6 - charge une seule fois (8010) :
+200 requetes, 1 clients : 34 req/s, mediane 29.2 ms, p95 31.2 ms
+Etape 6 - recharge a chaque appel (8001) :
+200 requetes, 1 clients : 13 req/s, mediane 69.0 ms, p95 126.1 ms
+Etape 7 - 1 processus :
+400 requetes, 20 clients : 34 req/s, mediane 478.6 ms, p95 1290.1 ms
+Etape 7 - 2 processus :
+400 requetes, 20 clients : 97 req/s, mediane 206.7 ms, p95 310.0 ms

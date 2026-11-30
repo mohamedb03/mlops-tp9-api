@@ -1,0 +1,12 @@
+== Brouillon debug=True ==
+HTTP 500 - 6069 caracteres de reponse
+chemin et ligne du code : File "/Users/macbookair/Documents/mlops-workspace/tp9-api/api/brouillon.py", line 22, in predict
+instruction fautive     : p = float(modele.predict_proba(X)[0, 1])
+bibliotheques visibles  : anyio, fastapi, pandas, sklearn, starlette
+derniere ligne          : ValueError: could not convert string to float: 'abc'
+== Version securisee ==
+HTTP 422 - 151 caracteres de reponse
+reponse                 : {"detail":[{"type":"float_parsing","loc":["body","montant"],"msg":"Input should be a valid number, unable to parse string as a number","input":"abc"}]
+== Brouillon corrige (debug=False) ==
+HTTP 500 - 21 caracteres de reponse
+reponse                 : Internal Server Error
